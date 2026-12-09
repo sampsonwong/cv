@@ -3,42 +3,68 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{enumitem}
 \usepackage{color}
+\usepackage{soul}
+
+% ---------------------------------------------------------------------------
+% Tracked changes. Green = added, red = removed.
+% For the clean version, change \markuptrue to \markupfalse.
+% To accept a change, keep its \add text and drop its \del;
+% to reject it, keep the \del text and drop the \add.
+\newif\ifmarkup
+\markupfalse
+\definecolor{delred}{rgb}{1,0.70,0.70}
+\definecolor{addgreen}{rgb}{0.68,0.93,0.68}
+\ifmarkup
+  \newcommand{\del}[1]{{\sethlcolor{delred}\hl{#1}}}
+  \newcommand{\add}[1]{{\sethlcolor{addgreen}\hl{#1}}}
+\else
+  \newcommand{\del}[1]{\ignorespaces}
+  \newcommand{\add}[1]{#1}
+\fi
+
+% Lets TeX stretch spaces slightly in paragraphs that would otherwise overflow the margin.
+\emergencystretch=1em
 
 \title{\Huge\textsc{\textbf{Sampson Wong}}}
 \date{}
 \author{}
 
 \begin{document}
+% Width of a full date range, so "2026 -- now" can start in the same column as "2023 -- 2026".
+\newlength{\datewidth}
+\settowidth{\datewidth}{2023 -- 2026}
 \maketitle
 
 \noindent
 \textsc{Email: sampson.wong123@gmail.com\\
 Citizenship: Australian\\
-Updated: August 2026\\
+Updated: \del{August}\add{December} 2026\\
 }
 
 \subsection*{Employment}
 \begin{itemize}[topsep=1pt,itemsep=1pt,partopsep=1pt,parsep=1pt]
-    \item Postdoctoral Researcher, University of Copenhagen \hfill 2023 - 2026
-    \item Australian Deputy Leader, International Mathematical Olympiad \hfill 2019 - 2022
-    \item Algorithmic Trader, Optiver Sydney \hfill 2015 - 2017
+    \item \add{Postdoctoral Researcher, IT University of Copenhagen} \hfill \makebox[\datewidth][l]{\add{2026 {\textendash} now}}
+    \item Postdoctoral Researcher, University of Copenhagen \hfill 2023 \del{-}\add{{\textendash}} 2026
+    \item Australian Deputy Leader, International Mathematical Olympiad \hfill 2019 \del{-}\add{{\textendash}} 2022
+    \ifmarkup\item \del{Algorithmic Trader, Optiver Sydney} \hfill \del{2015 - 2017}\fi
 \end{itemize}
 
 \subsection*{Education}
 \begin{itemize}[topsep=1pt,itemsep=1pt,partopsep=1pt,parsep=1pt]
-	\item PhD, University of Sydney, supervised by Joachim Gudmundsson \hfill 2020 - 2023
-	\item MPhil, University of Sydney \hfill 2018 - 2019
-	\item BSc Honours, University of Sydney \hfill 2011 - 2014
+	\item PhD, University of Sydney, supervised by Joachim Gudmundsson \hfill 2020 \del{-}\add{{\textendash}} 2023
+	\item MPhil, University of Sydney\add{, supervised by Joachim Gudmundsson} \hfill 2018 \del{-}\add{{\textendash}} 2019
+	\item BSc Honours, University of Sydney\add{, supervised by Stephan Tillmann} \hfill 2011 \del{-}\add{{\textendash}} 2014
 \end{itemize}
 
 \subsection*{Selected Awards}
 \begin{itemize}[topsep=1pt,itemsep=1pt,partopsep=1pt,parsep=1pt]
-    \item Marie Curie Postdoctoral Fellowship \hfill 2024
-    \item Google PhD Fellowship \hfill 2021
-    \item Australian Research Training Program Scholarship \hfill 2018
+    \item \add{Danish Data Science Postdoctoral Fellowship, {\textless}10\% success rate} \hfill \add{2026}
+    \item Marie Curie Postdoctoral Fellowship\add{, {\textless}16\% success rate} \hfill 2024
+    \item Google PhD Fellowship\add{, one of four Australian recipients} \hfill 2021
+    \ifmarkup\item \del{Australian Research Training Program Scholarship} \hfill \del{2018}\fi
 \end{itemize}
 
-\subsection*{PC Member}
+\subsection*{\del{PC Member}\add{Program Committee Member}}
 \begin{itemize}[topsep=1pt,itemsep=1pt,partopsep=1pt,parsep=1pt]
 	\item Symposium on Computational Geometry \hfill 2026
     \item European Symposium on Algorithms \hfill 2026
@@ -63,32 +89,32 @@ Conference papers
     \item Kevin Buchin, Antonia Kalb, Anil Maheshwari, Saeed Odak, Carolin Rehs, Michiel Smid, Sampson Wong: \emph{``Computing Oriented Spanners and Their Dilation''}. Proceedings of the International Symposium on Computational Geometry, SoCG 2025.
     \item Joachim Gudmundsson, Michael Mai, Sampson Wong: \emph{``Approximating the Fréchet distance when only one curve is c-packed''}. Proceedings of the International Symposium on Algorithms and Computation, ISAAC 2024.
     \item Ivor van der Hoog, Eva Rotenberg, Sampson Wong: \emph{``Data Structures for Approximate Discrete Fréchet Distance''}. Proceedings of the International Symposium on Algorithms and Computation, ISAAC 2024.
-    \item Kevin Buchin, Maike Buchin, Joachim Gudmundsson and Sampson Wong: \emph{``Bicriteria approximation for minimum dilation graph augmentation''}. Proceedings of the European Symposium on Algorithms, ESA 2024.
-    \item Kevin Buchin, Maike Buchin, Joachim Gudmundsson, Aleksandr Popov and Sampson Wong: \emph{``Map-Matching Queries Under Fréchet Distance on Low-Density Spanners''}. Proceedings of the International Symposium on Computational Geometry, SoCG 2024.
+    \item Kevin Buchin, Maike Buchin, Joachim Gudmundsson\del{ and}\add{,} Sampson Wong: \emph{``Bicriteria approximation for minimum dilation graph augmentation''}. Proceedings of the European Symposium on Algorithms, ESA 2024.
+    \item Kevin Buchin, Maike Buchin, Joachim Gudmundsson, Aleksandr Popov\del{ and}\add{,} Sampson Wong: \emph{``Map-Matching Queries Under Fréchet Distance on Low-Density Spanners''}. Proceedings of the International Symposium on Computational Geometry, SoCG 2024.
     \item Joachim Gudmundsson, Martin P. Seybold, Sampson Wong: \emph{``Approximating Multiplicatively Weighted Voronoi Diagrams: Efficient Construction with Linear Size''}. Proceedings of the International Symposium on Computational Geometry, SoCG 2024.
-    \item Kevin Buchin, Maike Buchin, Joachim Gudmundsson, Lukas Plätz, Lea Thiel and Sampson Wong: \emph{``L-Budget Clustering of Curves''}. Proceedings of the Scandinavian Symposium on Algorithm Theory, SWAT 2024.
+    \item Kevin Buchin, Maike Buchin, Joachim Gudmundsson, Lukas Plätz, Lea Thiel\del{ and}\add{,} Sampson Wong: \emph{``L-Budget Clustering of Curves''}. Proceedings of the Scandinavian Symposium on Algorithm Theory, SWAT 2024.
     \item Joachim Gudmundsson, Zijin Huang, Sampson Wong: \emph{``Approximating the $\lambda$-low-density value''}. Proceedings of the International Computing and Combinatorics Conference, \mbox{COCOON} 2023.
     \item Joachim Gudmundsson, Zijin Huang, André van Renssen, Sampson Wong: \emph{``Computing a Subtrajectory Cluster from c-Packed Trajectories''}. Proceedings of the International Symposium on Algorithms and Computation, ISAAC 2023.
     \item Kevin Buchin, Joachim Gudmundsson, Antonia Kalb, Aleksandr Popov, Carolin Rehs, André van Renssen, Sampson Wong: \emph{``Oriented Spanners''}. Proceedings of the European Symposium on Algorithms, ESA 2023. See journal version~\ref{algorithmica2026}.\label{esa2023b}
-    \item Andrè van Renssen, Yuan Sha, Yucheng Sun, Sampson Wong: \emph{``The Tight Spanning Ratio of the Rectangle Delaunay Triangulation''}. Proceedings of the European Symposium on Algorithms, ESA 2023. See journal version,~\ref{algorithmica2025}.\label{esa2023a}
-    \item Joachim Gudmundsson, Martin P. Seybold, Sampson Wong: \emph{``Map matching queries on realistic input graphs under the Fréchet distance"}. Proceedings of the Symposium on Discrete Algorithms, SODA 2023. See journal version,~\ref{talg2024}.\label{soda2023}
-    \item Kevin Buchin, André Nusser, Sampson Wong: \emph{``Computing continuous dynamic time warping of time series in polynomial time''}. Proceedings of the International Symposium on Computational Geometry, SoCG 2022. See journal version,~\ref{jocg2025}.\label{socg2022}
+    \item \del{Andrè}\add{Andr{\'e}} van Renssen, Yuan Sha, Yucheng Sun, Sampson Wong: \emph{``The Tight Spanning Ratio of the Rectangle Delaunay Triangulation''}. Proceedings of the European Symposium on Algorithms, ESA 2023. See journal version\del{,}~\ref{algorithmica2025}.\label{esa2023a}
+    \item Joachim Gudmundsson, Martin P. Seybold, Sampson Wong: \emph{``Map matching queries on realistic input graphs under the Fréchet distance\del{"}\add{{\textquotedblright}}}. Proceedings of the Symposium on Discrete Algorithms, SODA 2023. See journal version\del{,}~\ref{talg2024}.\label{soda2023}
+    \item Kevin Buchin, André Nusser, Sampson Wong: \emph{``Computing continuous dynamic time warping of time series in polynomial time''}. Proceedings of the International Symposium on Computational Geometry, SoCG 2022. See journal version\del{,}~\ref{jocg2025}.\label{socg2022}
     \item Joachim Gudmundsson, Sampson Wong: \emph{``Cubic upper and lower bounds for subtrajectory clustering under the continuous Fréchet distance''}. Proceedings of the Symposium on Discrete Algorithms, SODA 2022.
-    \item Joachim Gudmundsson, Mees van de Kerkhof, Andr{\'{e}} van Renssen, Frank Staals, Lionov Wiratma, Sampson Wong: \emph{``Covering a set of line segments with a few squares''}. Proceedings of the International Conference on Algorithms and Complexity, CIAC 2021. See journal version,~\ref{tcs2022}.\label{ciac2021}
-    \item Joachim Gudmundsson, Sampson Wong: \emph{``Improving the dilation of metric graphs by adding edges''}. Proceedings of the Symposium on Discrete Algorithms, SODA 2021. See journal version,~\ref{talg2022}.\label{soda2021}
-    \item Joachim Gudmundsson, Yuan Sha, Sampson Wong: \emph{``Approximating the packedness of polygonal curves''}. Proceedings of the International Symposium on Algorithms and Computation, ISAAC 2020. See journal version,~\ref{cg2023}.\label{isaac2020}
-    \item Milutin Brankovic, Kevin Buchin, Koen Klaren, André Nusser, Aleksandr Popov, Sampson Wong: \emph{``$(k, \ell)$-Medians clustering of trajectories using continuous dynamic time warping''}. Proceedings of the International Conference on Advances in Geographic Information Systems, SIGPSPATIAL 2020.
+    \item Joachim Gudmundsson, Mees van de Kerkhof, Andr{\'{e}} van Renssen, Frank Staals, Lionov Wiratma, Sampson Wong: \emph{``Covering a set of line segments with a few squares''}. Proceedings of the International Conference on Algorithms and Complexity, CIAC 2021. See journal version\del{,}~\ref{tcs2022}.\label{ciac2021}
+    \item Joachim Gudmundsson, Sampson Wong: \emph{``Improving the dilation of metric graphs by adding edges''}. Proceedings of the Symposium on Discrete Algorithms, SODA 2021. See journal version\del{,}~\ref{talg2022}.\label{soda2021}
+    \item Joachim Gudmundsson, Yuan Sha, Sampson Wong: \emph{``Approximating the packedness of polygonal curves''}. Proceedings of the International Symposium on Algorithms and Computation, ISAAC 2020. See journal version\del{,}~\ref{cg2023}.\label{isaac2020}
+    \item Milutin Brankovic, Kevin Buchin, Koen Klaren, André Nusser, Aleksandr Popov, Sampson Wong: \emph{``$(k, \ell)$-Medians clustering of trajectories using continuous dynamic time warping''}. Proceedings of the International Conference on Advances in Geographic Information Systems, \del{SIGPSPATIAL}\add{SIGSPATIAL} 2020.
     \item Joachim Gudmundsson, Sampson Wong: \emph{``Computing the yolk in spatial voting games without computing median lines''}. Proceedings of the AAAI Conference on Artificial Intelligence, AAAI 2019.
 \end{enumerate}
 Journal papers
 \begin{enumerate}[resume,itemsep=1pt,partopsep=1pt,parsep=1pt]
-    \item Kevin Buchin, Joachim Gudmundsson, Antonia Kalb, Aleksandr Popov, Carolin Rehs, André van Renssen, Sampson Wong: \emph{``Oriented Spanners''}. Algorithmica 2026. See conference version~\ref{esa2023b}.\label{algorithmica2026}
-    \item Andrè van Renssen, Yuan Sha, Yucheng Sun, Sampson Wong: \emph{``The Tight Spanning Ratio of the Rectangle Delaunay Triangulation''}. Algorithmica, 2025. See conference version,~\ref{esa2023a}.\label{algorithmica2025}
-    \item Kevin Buchin, André Nusser, Sampson Wong: \emph{``Computing continuous dynamic time warping of time series in polynomial time''}. Journal of Computational Geometry, 2025. See conference version,~\ref{socg2022}.\label{jocg2025}
-    \item Joachim Gudmundsson, Martin P. Seybold, Sampson Wong: \emph{``Map matching queries on realistic input graphs under the Fréchet distance"}. Transactions on Algorithms, 2024. See conference version,~\ref{soda2023}.\label{talg2024}
-    \item Joachim Gudmundsson, Yuan Sha, Sampson Wong: \emph{``Approximating the packedness of polygonal curves''}. Computational Geometry, 2023. See conference version,~\ref{isaac2020}.\label{cg2023}
-    \item Joachim Gudmundsson, Mees van de Kerkhof, Andr{\'{e}} van Renssen, Frank Staals, Lionov Wiratma, Sampson Wong: \emph{``Covering a set of line segments with a few squares''}. Theoretical Computer Science, 2022. See conference version,~\ref{ciac2021}.\label{tcs2022}
-    \item Joachim Gudmundsson, Sampson Wong: \emph{``Improving the dilation of metric graphs by adding edges''}. Transactions on Algorithms, 2022. See conference version,~\ref{soda2021}.\label{talg2022}
+    \item Kevin Buchin, Joachim Gudmundsson, Antonia Kalb, Aleksandr Popov, Carolin Rehs, André van Renssen, Sampson Wong: \emph{``Oriented Spanners''}. Algorithmica\add{,} 2026. See conference version~\ref{esa2023b}.\label{algorithmica2026}
+    \item \del{Andrè}\add{Andr{\'e}} van Renssen, Yuan Sha, Yucheng Sun, Sampson Wong: \emph{``The Tight Spanning Ratio of the Rectangle Delaunay Triangulation''}. Algorithmica, 2025. See conference version\del{,}~\ref{esa2023a}.\label{algorithmica2025}
+    \item Kevin Buchin, André Nusser, Sampson Wong: \emph{``Computing continuous dynamic time warping of time series in polynomial time''}. Journal of Computational Geometry, 2025. See conference version\del{,}~\ref{socg2022}.\label{jocg2025}
+    \item Joachim Gudmundsson, Martin P. Seybold, Sampson Wong: \emph{``Map matching queries on realistic input graphs under the Fréchet distance\del{"}\add{{\textquotedblright}}}. Transactions on Algorithms, 2024. See conference version\del{,}~\ref{soda2023}.\label{talg2024}
+    \item Joachim Gudmundsson, Yuan Sha, Sampson Wong: \emph{``Approximating the packedness of polygonal curves''}. Computational Geometry, 2023. See conference version\del{,}~\ref{isaac2020}.\label{cg2023}
+    \item Joachim Gudmundsson, Mees van de Kerkhof, Andr{\'{e}} van Renssen, Frank Staals, Lionov Wiratma, Sampson Wong: \emph{``Covering a set of line segments with a few squares''}. Theoretical Computer Science, 2022. See conference version\del{,}~\ref{ciac2021}.\label{tcs2022}
+    \item Joachim Gudmundsson, Sampson Wong: \emph{``Improving the dilation of metric graphs by adding edges''}. Transactions on Algorithms, 2022. See conference version\del{,}~\ref{soda2021}.\label{talg2022}
     \item Joachim Gudmundsson, Andr\'e van Renssen, Zeinab Saedi, Sampson Wong: \emph{``Fr\'echet distance queries in trajectory data''}. Algorithmica, 2021.
     \item Stephan Tillmann, Sampson Wong: \emph{``An algorithm for the Euclidean cell decomposition of a cusped strictly convex projective surface''}. Journal of Computational Geometry, 2016.
 \end{enumerate}
@@ -98,15 +124,15 @@ Journal papers
 Presentations at conferences
 
 \begin{itemize}[itemsep=1pt,partopsep=1pt,parsep=1pt]
-\item SODA 2026 (Jan 11-16, 2026)
-\item ISAAC 2024 (Dec 8-11, 2024)
-\item ESA 2024 (Sep 2-4, 2024)
-\item SODA 2023 (Jan 22-25, 2023)
-\item SoCG 2022 (June 7-10, 2022)
-\item SODA 2022 (Jan 9-12, 2022)
-\item CIAC 2021 (May 10-12, 2021)
-\item SODA 2021 (Jan 10-13, 2021)
-\item AAAI 2019 (Jan 27-31, 2019)
+\item SODA 2026 (Jan 11\del{-}\add{{\textendash}}16, 2026)
+\item ISAAC 2024 (Dec 8\del{-}\add{{\textendash}}11, 2024)
+\item ESA 2024 (Sep 2\del{-}\add{{\textendash}}4, 2024)
+\item SODA 2023 (Jan 22\del{-}\add{{\textendash}}25, 2023)
+\item SoCG 2022 (June 7\del{-}\add{{\textendash}}10, 2022)
+\item SODA 2022 (Jan 9\del{-}\add{{\textendash}}12, 2022)
+\item CIAC 2021 (May 10\del{-}\add{{\textendash}}12, 2021)
+\item SODA 2021 (Jan 10\del{-}\add{{\textendash}}13, 2021)
+\item AAAI 2019 (Jan 27\del{-}\add{{\textendash}}31, 2019)
 \end{itemize}
 
 
@@ -127,6 +153,5 @@ Reviewer for journals
 \item Journal of Computational Geometry (Open access)
 \item Computing in Geometry and Topology (Open access)
 \end{itemize}
-
 
 \end{document}
